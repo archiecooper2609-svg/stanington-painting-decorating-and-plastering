@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0705">
+<title>Stannington Painting, Decorating & Plastering</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F4D764;
+  --gold-dark: #9A7C1F;
+  --cream: #FAF6EE;
+  --deep: #0A0705;
+  --charcoal: #181310;
+  --warm: #241A10;
+  --rust: #C4622D;
+  --sb: env(safe-area-inset-bottom, 0px);
+  --st: env(safe-area-inset-top, 0px);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--deep); color:var(--cream);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── STICKY CALL BAR ── */
+.sticky-call {
+  position:fixed; bottom:0; left:0; right:0; z-index:900;
+  padding: 0.85rem 1.2rem calc(0.85rem + var(--sb));
+  background:linear-gradient(to top, rgba(10,7,5,0.97) 70%, transparent);
+  display:flex; gap:0.7rem;
+}
+.sticky-call a {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  min-height:54px; border-radius:14px;
+  font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.12em;
+  text-decoration:none;
+  transition:transform 0.15s, opacity 0.15s;
+}
+.sticky-call a:active { transform:scale(0.96); opacity:0.82; }
+.cta-main { background:var(--gold); color:var(--deep); box-shadow:0 6px 28px rgba(212,175,55,0.35); }
+.cta-ghost { background:rgba(255,255,255,0.07); color:var(--cream); border:1px solid rgba(212,175,55,0.3); }
+
+/* ── TOPBAR ── */
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:800;
+  padding:calc(0.85rem + var(--st)) 1.4rem 0.85rem;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom, rgba(10,7,5,0.9) 55%, transparent);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+.topbar-logo { font-family:'Playfair Display',serif; font-size:0.95rem; font-style:italic; font-weight:700; color:var(--gold); text-decoration:none; }
+.topbar-pill { font-family:'Bebas Neue',sans-serif; font-size:0.65rem; letter-spacing:0.25em; color:rgba(250,246,238,0.38); border:1px solid rgba(212,175,55,0.18); padding:0.3rem 0.75rem; border-radius:100px; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100svh;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:0 1.5rem calc(115px + var(--sb));
+  position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 110% 65% at 65% 18%, rgba(196,98,45,0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 85% at 5% 88%, rgba(212,175,55,0.14) 0%, transparent 50%),
+    linear-gradient(170deg,#0D0907 0%,#1A0E08 55%,#0A0705 100%);
+  animation:bgPulse 9s ease-in-out infinite alternate;
+}
+@keyframes bgPulse { 0%{filter:brightness(1)} 100%{filter:brightness(1.14)} }
+
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(212,175,55,0.032) 0px,transparent 1px,transparent 72px,rgba(212,175,55,0.032) 73px),
+    repeating-linear-gradient(0deg,rgba(212,175,55,0.022) 0px,transparent 1px,transparent 72px,rgba(212,175,55,0.022) 73px);
+  animation:gridDrift 22s linear infinite;
+}
+@keyframes gridDrift { to{transform:translate(72px,72px)} }
+
+.hero-orb {
+  position:absolute; top:5%; right:-18%;
+  width:75vw; height:75vw; max-width:360px; max-height:360px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,0.13) 0%,transparent 70%);
+  filter:blur(40px);
+  animation:orbFloat 10s ease-in-out infinite alternate;
+}
+@keyframes orbFloat { 0%{transform:translateY(0) scale(1)} 100%{transform:translateY(-28px) scale(1.1)} }
+
+#sparks { position:absolute; inset:0; pointer-events:none; z-index:1; }
+
+.hero-content { position:relative; z-index:2; }
+
+.hero-eyebrow {
+  font-family:'Bebas Neue',sans-serif; font-size:0.68rem; letter-spacing:0.45em; color:var(--gold);
+  display:flex; align-items:center; gap:0.8rem; margin-bottom:1.1rem;
+  opacity:0; animation:fadeUp 0.7s 0.2s forwards ease-out;
+}
+.hero-eyebrow::before { content:''; width:26px; height:1px; background:var(--gold); flex-shrink:0; }
+
+.hero-title {
+  font-family:'Playfair Display',serif; font-weight:900; line-height:0.91; letter-spacing:-0.01em;
+  opacity:0; animation:fadeUp 0.8s 0.35s forwards ease-out;
+}
+.t1 { font-size:clamp(3rem,12.5vw,5.5rem); display:block; }
+.t2 { font-size:clamp(3rem,12.5vw,5.5rem); display:block; color:var(--gold); font-style:italic; }
+.t3 { font-size:clamp(2.3rem,9.5vw,4rem); display:block; -webkit-text-stroke:1px rgba(212,175,55,0.48); color:transparent; }
+.t4 { font-size:clamp(1.6rem,6.5vw,3rem); display:block; color:var(--rust); font-style:italic; letter-spacing:0.01em; }
+
+.hero-divider {
+  width:48px; height:1px; background:linear-gradient(to right,var(--gold),transparent);
+  margin:1.3rem 0;
+  opacity:0; animation:fadeUp 0.7s 0.55s forwards ease-out;
+}
+.hero-sub {
+  font-size:1.02rem; font-style:italic; color:rgba(250,246,238,0.48); line-height:1.65; max-width:290px;
+  opacity:0; animation:fadeUp 0.8s 0.7s forwards ease-out;
+}
+.hero-stats {
+  display:flex; gap:1.8rem; margin-top:1.8rem;
+  opacity:0; animation:fadeUp 0.8s 0.9s forwards ease-out;
+}
+.hero-stat strong { font-family:'Bebas Neue',sans-serif; font-size:1.75rem; color:var(--gold); display:block; line-height:1; }
+.hero-stat span { font-family:'Bebas Neue',sans-serif; font-size:0.62rem; letter-spacing:0.12em; color:rgba(250,246,238,0.32); }
+
+/* ── MARQUEE ── */
+.marquee-wrap { background:var(--gold); overflow:hidden; padding:0.6rem 0; }
+.marquee-track { display:flex; animation:roll 15s linear infinite; width:max-content; }
+.marquee-track span { font-family:'Bebas Neue',sans-serif; font-size:0.82rem; letter-spacing:0.22em; color:var(--deep); padding:0 2rem; white-space:nowrap; }
+.marquee-track .dot { color:var(--rust); }
+@keyframes roll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ── SECTION BASE ── */
+.section { padding:3.8rem 1.5rem calc(3.8rem + var(--sb)); }
+.section-eyebrow { font-family:'Bebas Neue',sans-serif; font-size:0.68rem; letter-spacing:0.44em; color:var(--gold); display:flex; align-items:center; gap:0.7rem; margin-bottom:0.75rem; }
+.section-eyebrow::before { content:''; width:22px; height:1px; background:var(--gold); flex-shrink:0; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(2.1rem,8.5vw,4rem); font-weight:700; line-height:1; margin-bottom:2.2rem; }
+.section-title em { font-style:italic; color:var(--gold); }
+
+/* ── SERVICES GRID ── */
+.craft-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.craft-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+  min-height: 180px;
+  background: var(--charcoal);
+  border: 1px solid rgba(212,175,55,0.1);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.craft-card:active { transform: scale(0.96); }
+
+/* accent colour per card */
+.craft-card:nth-child(1) { --ac: #D4AF37; }
+.craft-card:nth-child(2) { --ac: #C4622D; }
+.craft-card:nth-child(3) { --ac: #6B9FD4; }
+.craft-card:nth-child(4) { --ac: #9B7FD4; }
+.craft-card:nth-child(5) { --ac: #4CAF80; }
+.craft-card:nth-child(6) { --ac: #D46B6B; }
+
+/* glow on tap */
+.craft-card::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 20px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ac) 25%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  z-index: 0;
+}
+.craft-card.lit::before { opacity: 1; }
+
+/* top accent bar */
+.craft-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--ac);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+}
+.craft-card.lit::after { transform: scaleX(1); }
+
+.craft-inner {
+  position: relative; z-index: 1;
+  padding: 1.3rem 1.1rem 1.2rem;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+
+/* big bg number */
+.craft-bg-num {
+  position: absolute;
+  bottom: -0.5rem; right: 0.5rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem; line-height: 1;
+  color: var(--ac);
+  opacity: 0.07;
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+  z-index: 0;
+}
+.craft-card.lit .craft-bg-num { opacity: 0.18; transform: scale(1.1) translateY(-4px); }
+
+.craft-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  line-height: 1;
+}
+.craft-card.lit .craft-emoji { transform: scale(1.22) rotate(-6deg); }
+
+.craft-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+/* teaser text always visible */
+.craft-teaser {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: rgba(250,246,238,0.38);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* expanded detail — hidden until tapped */
+.craft-detail {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ac);
+  line-height: 1.55;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(.77,0,.18,1), opacity 0.35s;
+  opacity: 0;
+  margin-top: 0;
+}
+.craft-card.lit .craft-detail {
+  max-height: 80px;
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+/* tap hint pill */
+.craft-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  color: var(--ac);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.craft-card.lit .craft-hint { opacity: 0; }
+.craft-hint-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--ac);
+  animation: hintPulse 1.6s ease-in-out infinite;
+}
+@keyframes hintPulse { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.5)} }
+
+/* wide card — plastering spans full width */
+.craft-card.wide { grid-column: 1 / -1; min-height: 150px; }
+.craft-card.wide .craft-inner { flex-direction: row; align-items: center; gap: 1.2rem; }
+.craft-card.wide .craft-emoji { font-size: 2.8rem; margin-bottom: 0; flex-shrink: 0; }
+.craft-card.wide .craft-text { flex: 1; }
+.craft-card.wide .craft-name { font-size: 1.3rem; }
+
+.sdots { display:none; }
+
+/* ── STATS ── */
+.stats-section { background:var(--warm); }
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(212,175,55,0.08); border-radius:18px; overflow:hidden; margin-top:0.3rem; }
+.sblock { background:var(--charcoal); padding:2rem 1.3rem; text-align:center; opacity:0; transform:scale(0.93); transition:opacity 0.55s,transform 0.55s; }
+.sblock.visible { opacity:1; transform:scale(1); }
+.sbig { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,11vw,4.2rem); color:var(--gold); display:block; line-height:1; animation:glow 3s ease-in-out infinite alternate; }
+@keyframes glow { 0%{text-shadow:0 0 25px rgba(212,175,55,0.12)} 100%{text-shadow:0 0 55px rgba(212,175,55,0.42)} }
+.slbl { font-family:'Cormorant Garamond',serif; font-size:0.82rem; font-style:italic; color:rgba(250,246,238,0.42); margin-top:0.35rem; display:block; }
+
+/* ── PROMISE ── */
+.promise-section {
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold) 50%,var(--gold-light));
+  padding:3.2rem 1.5rem; text-align:center; position:relative; overflow:hidden;
+}
+.promise-section::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(255,255,255,0.05) 18px,rgba(255,255,255,0.05) 36px);
+}
+.ph { font-family:'Playfair Display',serif; font-size:clamp(1.65rem,7vw,2.8rem); font-weight:900; color:var(--deep); line-height:1.18; position:relative; z-index:1; }
+.ph em { font-style:italic; }
+.pp { font-size:0.98rem; font-style:italic; color:rgba(10,7,5,0.58); margin-top:0.85rem; position:relative; z-index:1; line-height:1.6; }
+
+/* ── CONTACT ── */
+.contact-section { padding-bottom:calc(135px + var(--sb)); }
+.ccard { background:var(--charcoal); border-radius:18px; border:1px solid rgba(212,175,55,0.1); overflow:hidden; }
+.phone-block { padding:2rem 1.5rem; background:linear-gradient(135deg,rgba(212,175,55,0.07),transparent 60%); text-align:center; }
+.phone-lbl { font-family:'Bebas Neue',sans-serif; font-size:0.62rem; letter-spacing:0.38em; color:rgba(250,246,238,0.32); display:block; margin-bottom:0.45rem; }
+.phone-num { font-family:'Playfair Display',serif; font-size:clamp(1.85rem,7.5vw,2.8rem); font-style:italic; font-weight:700; color:var(--gold); text-decoration:none; display:block; }
+.info-list { padding:0 1.5rem 1.5rem; }
+.info-row { display:flex; align-items:flex-start; gap:0.9rem; padding:1.05rem 0; border-bottom:1px solid rgba(212,175,55,0.07); }
+.info-row:last-child { border-bottom:none; }
+.iem { font-size:1.15rem; flex-shrink:0; margin-top:1px; }
+.ilbl { font-family:'Bebas Neue',sans-serif; font-size:0.6rem; letter-spacing:0.36em; color:var(--gold); display:block; margin-bottom:0.22rem; }
+.ival { font-size:0.93rem; font-style:italic; color:rgba(250,246,238,0.62); line-height:1.5; }
+.ival a { color:var(--gold); text-decoration:none; }
+
+/* ── FOOTER ── */
+footer { background:#060402; padding:2rem 1.5rem calc(1.5rem + var(--sb)); text-align:center; border-top:1px solid rgba(212,175,55,0.07); }
+footer p { font-size:0.75rem; color:rgba(250,246,238,0.2); font-style:italic; line-height:1.7; }
+.fg { color:rgba(212,175,55,0.32); }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(26px); transition:opacity 0.65s ease-out,transform 0.65s ease-out; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── DESKTOP ── */
+@media(min-width:700px) {
+  .sticky-call { display:none; }
+  body { cursor:auto; }
+  .hero { padding:0 clamp(2rem,8vw,7rem) 6rem; justify-content:center; }
+  .section { padding:6rem clamp(2rem,7vw,6rem); }
+  .topbar { padding:1.2rem clamp(2rem,7vw,6rem); }
+  .craft-grid { grid-template-columns: repeat(3, 1fr); }
+  .craft-card.wide { grid-column: span 1; min-height: 180px; }
+  .craft-card.wide .craft-inner { flex-direction: column; align-items: flex-start; }
+  .craft-card.wide .craft-emoji { margin-bottom: 0.6rem; }
+  .stats-grid { grid-template-columns:repeat(4,1fr); }
+  .contact-section { padding-bottom:6rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="topbar-logo">Stannington Painting & Plastering</a>
+  <span class="topbar-pill">Sheffield</span>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <canvas id="sparks"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Sheffield's Premier Trade</p>
+    <h1 class="hero-title">
+      <span class="t1">Stannington</span>
+      <span class="t2">Painting &</span>
+      <span class="t3">Decorating</span>
+      <span class="t4">& Plastering</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Painting, decorating & plastering — craftsmanship that transforms every wall.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>15+</strong><span>Years</span></div>
+      <div class="hero-stat"><strong>500+</strong><span>Homes</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Guaranteed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Painting</span><span class="dot">✦</span><span>Decorating</span><span class="dot">✦</span><span>Plastering</span><span class="dot">✦</span><span>Feature Walls</span><span class="dot">✦</span><span>Wallpaper</span><span class="dot">✦</span><span>Coving</span><span class="dot">✦</span><span>Sheffield</span><span class="dot">✦</span>
+    <span>Painting</span><span class="dot">✦</span><span>Decorating</span><span class="dot">✦</span><span>Plastering</span><span class="dot">✦</span><span>Feature Walls</span><span class="dot">✦</span><span>Wallpaper</span><span class="dot">✦</span><span>Coving</span><span class="dot">✦</span><span>Sheffield</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section reveal" id="services">
+  <p class="section-eyebrow">What We Do</p>
+  <h2 class="section-title">Our <em>Craft</em></h2>
+  <p style="font-size:0.82rem;font-style:italic;color:rgba(250,246,238,0.3);margin:-1.5rem 0 1.8rem;letter-spacing:0.05em;">Tap a card to find out more ↓</p>
+
+  <div class="craft-grid">
+
+    <!-- 1 Interior Painting -->
+    <div class="craft-card" onclick="toggleCard(this)">
+      <div class="craft-bg-num">01</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">🖌️</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Interior Painting</h3>
+          <p class="craft-teaser">Every room, flawless.</p>
+          <p class="craft-detail">Premium paints, perfect prep, zero drips. Your home will look like a show home — guaranteed.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Exterior Painting -->
+    <div class="craft-card" onclick="toggleCard(this)">
+      <div class="craft-bg-num">02</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">🏠</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Exterior Painting</h3>
+          <p class="craft-teaser">Built to last outside.</p>
+          <p class="craft-detail">Weather-resistant, UV-stable finishes that protect your property and turn heads on the street.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Plastering — WIDE HERO CARD -->
+    <div class="craft-card wide" onclick="toggleCard(this)">
+      <div class="craft-bg-num">03</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">🪣</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Plastering</h3>
+          <p class="craft-teaser">Skim coats · Replastering · Full sets</p>
+          <p class="craft-detail">Glass-smooth walls every time. Whether it's a single room or a full house, the finish will be perfect.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Wallpaper -->
+    <div class="craft-card" onclick="toggleCard(this)">
+      <div class="craft-bg-num">04</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">🎨</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Wallpaper</h3>
+          <p class="craft-teaser">Seamless. Every time.</p>
+          <p class="craft-detail">Pattern-matched to perfection — not a bubble, crease or misaligned seam in sight.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Feature Walls -->
+    <div class="craft-card" onclick="toggleCard(this)">
+      <div class="craft-bg-num">05</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">✨</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Feature Walls</h3>
+          <p class="craft-teaser">Make a statement.</p>
+          <p class="craft-detail">Bold colours, textures and specialist finishes. The wall people walk in and immediately notice.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Coving -->
+    <div class="craft-card" onclick="toggleCard(this)">
+      <div class="craft-bg-num">06</div>
+      <div class="craft-inner">
+        <span class="craft-emoji">🏛️</span>
+        <div class="craft-text">
+          <h3 class="craft-name">Coving</h3>
+          <p class="craft-teaser">The finishing touch.</p>
+          <p class="craft-detail">Period or contemporary coving, fitted and painted — the detail that elevates every room.</p>
+          <span class="craft-hint"><span class="craft-hint-dot"></span>TAP</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="section stats-section">
+  <div class="reveal">
+    <p class="section-eyebrow">By The Numbers</p>
+    <h2 class="section-title">Why <em>Choose Us</em></h2>
+  </div>
+  <div class="stats-grid">
+    <div class="sblock"><span class="sbig">15+</span><span class="slbl">Years of experience</span></div>
+    <div class="sblock"><span class="sbig">500+</span><span class="slbl">Homes transformed</span></div>
+    <div class="sblock"><span class="sbig">100%</span><span class="slbl">Satisfaction guaranteed</span></div>
+    <div class="sblock"><span class="sbig">£0</span><span class="slbl">Hidden charges. Ever.</span></div>
+  </div>
+</section>
+
+<!-- Promise -->
+<div class="promise-section reveal">
+  <h2 class="ph">We <em>turn up.</em><br>We <em>clean up.</em><br>We <em>finish the job.</em></h2>
+  <p class="pp">No mess, no stress, no excuses — exceptional results every single time.</p>
+</div>
+
+<!-- Contact -->
+<section class="section contact-section reveal" id="contact">
+  <p class="section-eyebrow">Get In Touch</p>
+  <h2 class="section-title">Let's <em>Talk</em></h2>
+  <div class="ccard">
+    <div class="phone-block">
+      <span class="phone-lbl">Free Quote</span>
+      <a href="tel:07853744767" class="phone-num">07853 744767</a>
+    </div>
+    <div class="info-list">
+      <div class="info-row"><span class="iem">🏗️</span><div><span class="ilbl">Specialisms</span><span class="ival">Painting · Decorating · Plastering · Wallpaper · Coving</span></div></div>
+      <div class="info-row"><span class="iem">📍</span><div><span class="ilbl">Location</span><span class="ival">Stannington, Sheffield & surrounding areas</span></div></div>
+      <div class="info-row"><span class="iem">⏰</span><div><span class="ilbl">Hours</span><span class="ival">Monday – Saturday, 7am – 8pm</span></div></div>
+      <div class="info-row"><span class="iem">🤝</span><div><span class="ilbl">Promise</span><span class="ival">Fully insured. Free quotes. No obligation whatsoever.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span class="fg">Stannington Painting, Decorating & Plastering Services.</span><br>Sheffield. All rights reserved.</p>
+</footer>
+
+<!-- Sticky CTA -->
+<div class="sticky-call">
+  <a href="tel:07853744767" class="cta-main">📞 Call — Free Quote</a>
+  <a href="#services" class="cta-ghost">Services</a>
+</div>
+
+<script>
+// Tap-to-reveal cards
+function toggleCard(card) {
+  const wasLit = card.classList.contains('lit');
+  document.querySelectorAll('.craft-card').forEach(c => c.classList.remove('lit'));
+  if (!wasLit) card.classList.add('lit');
+}
+
+// Sparks
+const cv=document.getElementById('sparks'),cx=cv.getContext('2d');let W,H,ps=[];
+function rsz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+window.addEventListener('resize',rsz);rsz();
+for(let i=0;i<40;i++)ps.push({x:Math.random()*1400,y:Math.random()*900,r:Math.random()*1.5+0.2,vx:(Math.random()-0.5)*0.22,vy:(Math.random()-0.5)*0.1-0.07,o:Math.random()*0.42+0.07});
+(function L(){cx.clearRect(0,0,W,H);ps.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(212,175,55,${p.o})`;cx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;});requestAnimationFrame(L);})();
+
+// Reveal
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}),{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Stats stagger
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=Array.from(document.querySelectorAll('.sblock')).indexOf(e.target);setTimeout(()=>e.target.classList.add('visible'),i*100);so.unobserve(e.target);}}),{threshold:0.2});
+document.querySelectorAll('.sblock').forEach(el=>so.observe(el));
+
+// Swipe dots
+const sc=document.getElementById('ss'),dots=document.querySelectorAll('.sdot');
+if(sc&&dots.length){sc.addEventListener('scroll',()=>{const cw=sc.querySelector('.scard').offsetWidth+16;const i=Math.round(sc.scrollLeft/cw);dots.forEach((d,j)=>d.classList.toggle('on',j===i));},{passive:true});}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}}));
+</script>
+</body>
+</html>
